@@ -1,4 +1,4 @@
-const MENU_ENDPOINT = "/api/menu.php";
+const MENU_ENDPOINT = "/heart-of-greece/api/menu.php";
 
 export async function getMenu() {
     const res = await fetch(MENU_ENDPOINT);

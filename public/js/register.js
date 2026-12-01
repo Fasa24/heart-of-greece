@@ -19,6 +19,7 @@ registerForm.addEventListener("submit", (event) => {
     console.log("Registration successful!");
 
     for (const [key, value] of formData.entries()) {
+        if (key === "password") continue;
         console.log(`${key}: ${value}`);
     }
 

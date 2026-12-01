@@ -60,6 +60,12 @@
                 </div>
 
                 <div class="form__group">
+                    <label class="form__label" for="password">Password:</label>
+                    <input class="form__input" type="password" id="password" name="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password" aria-describedby="password-help">
+                    <span class="form__error" id="password-error"></span>
+                </div>
+
+                <div class="form__group">
                     <label class="form__label" for="phone">Phone Number:</label>
                     <input class="form__input" type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="2112345678" aria-describedby="phone-help">
                     <small class="form__help" id="phone-help">Enter 10 digits without spaces or special characters (e.g., 2112345678).</small>

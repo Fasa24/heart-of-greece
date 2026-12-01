@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/helpers.php';
@@ -9,11 +8,6 @@ $method = $_SERVER['REQUEST_METHOD'];
 try {
     $pdo = conectar();
 
-    /*
-    |--------------------------------------------------------------------------
-    | GET: consultar platillos
-    |--------------------------------------------------------------------------
-    */
     if ($method === 'GET') {
 
         if (isset($_GET['id'])) {
@@ -24,11 +18,10 @@ try {
             }
 
             $stmt = $pdo->prepare(
-                'SELECT id, name, price, description, image
-                 FROM productos
-                 WHERE id = :id'
+                'SELECT id_product AS id, name, price, description, image
+                 FROM products
+                 WHERE id_product = :id'
             );
-
             $stmt->execute(['id' => $id]);
 
             $dish = $stmt->fetch();
@@ -44,9 +37,9 @@ try {
         }
 
         $stmt = $pdo->query(
-            'SELECT id, name, price, description, image
-             FROM productos
-             ORDER BY id'
+            'SELECT id_product AS id, name, price, description, image
+             FROM products
+             ORDER BY id_product'
         );
 
         $menu = $stmt->fetchAll();
@@ -55,42 +48,30 @@ try {
             $dish['id'] = (int) $dish['id'];
             $dish['price'] = (float) $dish['price'];
         }
-
         unset($dish);
 
         responder($menu);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | POST: crear platillo
-    |--------------------------------------------------------------------------
-    */
     if ($method === 'POST') {
 
         $input = leerJson();
         $dish = validarPlatillo($input);
 
-       
-
         if ($dish['image'] === '') {
-            $dish['image'] = '/assets/img/santorini.png';
+            $dish['image'] = '/heart-of-greece/assets/img/santorini.png';
         }
 
         $stmt = $pdo->prepare(
-            'INSERT INTO productos
-                (name, price, description, image)
-             VALUES
-                (:name, :price, :description, :image)'
+            'INSERT INTO products (name, price, description, image)
+             VALUES (:name, :price, :description, :image)'
         );
-
         $stmt->execute($dish);
 
         $dish['id'] = (int) $pdo->lastInsertId();
 
         responder($dish, 201);
     }
-
 
     if ($method === 'PUT') {
 
@@ -104,9 +85,8 @@ try {
         $dish = validarPlatillo($input);
 
         $check = $pdo->prepare(
-            'SELECT id FROM productos WHERE id = :id'
+            'SELECT id_product FROM products WHERE id_product = :id'
         );
-
         $check->execute(['id' => $id]);
 
         if (!$check->fetch()) {
@@ -114,26 +94,20 @@ try {
         }
 
         $stmt = $pdo->prepare(
-            'UPDATE productos
+            'UPDATE products
              SET name = :name,
                  price = :price,
                  description = :description,
                  image = :image
-             WHERE id = :id'
+             WHERE id_product = :id'
         );
 
         $dish['id'] = $id;
-
         $stmt->execute($dish);
 
         responder($dish, 200);
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE: eliminar platillo
-    |--------------------------------------------------------------------------
-    */
     if ($method === 'DELETE') {
 
         $id = (int) ($_GET['id'] ?? 0);
@@ -143,9 +117,8 @@ try {
         }
 
         $stmt = $pdo->prepare(
-            'DELETE FROM productos WHERE id = :id'
+            'DELETE FROM products WHERE id_product = :id'
         );
-
         $stmt->execute(['id' => $id]);
 
         if ($stmt->rowCount() === 0) {
@@ -157,14 +130,11 @@ try {
     }
 
     header('Allow: GET, POST, PUT, DELETE');
-
     responder(['error' => 'Method not allowed'], 405);
 
 } catch (PDOException $e) {
 
     error_log($e->getMessage());
 
-    responder([
-        'error' => 'Database error'
-    ], 500);
+    responder(['error' => 'Database error'], 500);
 }
