@@ -74,6 +74,31 @@ CREATE TABLE `users` (
   `rol` enum('customer','admin') NOT NULL DEFAULT 'customer'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+
+--
+-- Estructura de tabla para la tabla `reservations`
+--
+
+CREATE TABLE `reservations` (
+    `id_reservation` INT NOT NULL AUTO_INCREMENT,
+    `id_user` INT NOT NULL,
+    `reservation_date` DATE NOT NULL,
+    `reservation_time` TIME NOT NULL,
+    `guests` INT NOT NULL,
+    `state` ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
+    `notes` VARCHAR(255) NULL,
+    PRIMARY KEY (`id_reservation`)
+   /* CONSTRAINT `fk_reservation_user`
+        FOREIGN KEY (`id_user`)
+        REFERENCES `users` (`id_user`),
+    CONSTRAINT `chk_reservation_guests` CHECK (`guests` > 0)*/
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+--
+-- Volcado de datos para la tabla `reservations`
+--
+
 --
 -- Índices para tablas volcadas
 --
@@ -107,6 +132,8 @@ ALTER TABLE `products`
 ALTER TABLE `users`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
+
+
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
