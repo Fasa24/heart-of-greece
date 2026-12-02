@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Dish - Heart of Greece</title>
+    <link rel="icon" href="../../assets/icons/heart-of-greece-square-icon.png">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <script>
+        try {
+            if (JSON.parse(localStorage.getItem("theme")) === "dark")
+                document.body.classList.add("dark-mode");
+        } catch {}
+    </script>
+
+    <header class="header">
+        <a class="header__brand" href="../index.html" target="_self" rel="noopener" aria-label="Heart of Greece Home">
+            <img class="header__logo" src="../../assets/icons/heart-of-greece-icon.png" width="80" height="auto" alt="HoG Icon">
+            <div class="header__titles">
+                <h1 class="header__title">Heart of Greece</h1>
+                <h2 class="header__subtitle">Καρδιά της Ελλάδας</h2>
+            </div>
+        </a>
+
+        <nav class="header__nav" aria-label="Main Navigation">
+            <a class="header__link" href="menu.html" target="_self" title="Check our Menu">Menu</a>
+            <a class="header__link" href="reservations.html" target="_self" title="Come to the Table">Reservations</a>
+            <a class="header__link" href="gallery.html" target="_self" title="Meet Us">Gallery</a>
+            <a class="header__link" href="contact.html" target="_self" title="Contact Us">Contact</a>
+            <a class="header__link" href="account.html" target="_self" title="Account Info">Account</a>
+            <a class="header__link" href="register.html" target="_self" title="Create your Account">Register</a>
+            <a class="header__link" href="addNewDish.html" target="_self" title="Add New Dish">Add new dish</a>
+        </nav>
+
+        <button class="button-theme" id="button-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="register">
+        <h1 class="register__title">Add a New Dish</h1>
+        <p class="register__subtitle">Fill in the details and the dish will be added to the menu.</p>
+
+        <form class="form" id="add-dish-form" action="#" method="POST" novalidate>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Dish Information</legend>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-name">Dish Name:</label>
+                    <input class="form__input" type="text" id="dish-name" name="name" required minlength="3" maxlength="100" placeholder="e.g. Moussaka" autofocus>
+                    <span class="form__error" id="name-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-price">Price (€):</label>
+                    <input class="form__input" type="number" id="dish-price" name="price" required step="0.01" min="0.01" placeholder="12.50">
+                    <span class="form__error" id="price-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-description">Description:</label>
+                    <textarea class="form__input" id="dish-description" name="description" required minlength="5" rows="3" placeholder="Describe the dish in a few words"></textarea>
+                    <span class="form__error" id="description-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-image">Image Path (Optional):</label>
+                    <input class="form__input" type="text" id="dish-image" name="image" maxlength="255" placeholder="/heart-of-greece/assets/img/moussaka.png" aria-describedby="image-help">
+                    <small class="form__help" id="image-help">Leave it empty to use the default image.</small>
+                    <span class="form__error" id="image-error"></span>
+                </div>
+            </fieldset>
+
+            <div class="form__actions">
+                <button class="form__button form__button--submit" type="submit">Add Dish</button>
+                <button class="form__button form__button--reset" type="reset">Clear Form</button>
+            </div>
+            <p id="dish-success" class="form__success" aria-live="polite"></p>
+
+        </form>
+    </main>
+    <script type="module" src="../js/addDish.js" defer></script>
+    <script src="../js/theme.js" defer></script>
+</body>
+</html> 

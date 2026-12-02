@@ -1,5 +1,5 @@
 import { validateForm } from "./validators.js";
-import { showErrors, clearErrors, alertError } from "./ui.js";
+import { showErrors, clearErrors, alertError, alertSuccess } from "./ui.js";
 import { createUser } from "./api.js";
 
 const registerForm = document.getElementById("register-form");
@@ -29,9 +29,10 @@ registerForm.addEventListener("submit", async (event) => {
     };
 
     try {
-        await createUser(payload);
+        const user = await createUser(payload);
         registerForm.reset();
         successMessage.textContent = "Your account was created successfully!";
+        alertSuccess("Account created", `Welcome to Heart of Greece, ${user.name}!`);
     } catch (err) {
         if (err.field) {
             showErrors({ [err.field]: err.message });

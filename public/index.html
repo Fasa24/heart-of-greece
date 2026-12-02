@@ -52,6 +52,7 @@
             <a class="header__link" href="pages/contact.html" target="_self" title="Contact Us">Contact</a>
             <a class="header__link" href="pages/account.html" target="_self" title="Account Info">Account</a>
             <a class="header__link" href="pages/register.html" target="_self" title="Create your Account">Register</a>
+            <a class="header__link" href="pages/addNewDish.html" target="_self" title="Add New Dish">Add new dish</a>
         </nav>
 
         <button class="button-theme" id="button-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
@@ -113,46 +114,18 @@
                     A selection of beloved Greek classics, prepared with
                     time-honored recipes and the flavors of home.
                 </p>
+
+                <!-- 
                 <div class="menu-section__search">
                     <input type="text" id="search" class="menu-section__input" placeholder="Search dishes...">
                 </div>
+                -->
+
             </div>
 
             <div class="menu-section__items">
                 <p id="menu-status" class="menu-section__status" aria-live="polite"></p>
             </div>
-
-            <form class="form" id="add-dish-form">
-                <fieldset class="form__fieldset">
-                    <legend class="form__legend">Add New Dish</legend>
-
-                    <div class="form__group">
-                        <label class="form__label" for="dish-name">Dish Name:</label>
-                        <input class="form__input" type="text" id="dish-name" name="name" required>
-                    </div>
-
-                    <div class="form__group">
-                        <label class="form__label" for="dish-price">Price:</label>
-                        <input class="form__input" type="number" id="dish-price" name="price" step="0.01" min="0.01" required>
-                    </div>
-
-                    <div class="form__group">
-                        <label class="form__label" for="dish-description">Description:</label>
-                        <input class="form__input" type="text" id="dish-description" name="description" required>
-                    </div>
-
-                    <div class="form__group">
-                        <label class="form__label" for="dish-image">Image Path:</label>
-                        <input class="form__input" type="text" id="dish-image" name="image" value="../assets/img/santorini.png">
-                    </div>
-
-                    <p id="dish-form-error" class="form__error" aria-live="polite"></p>
-
-                    <div class="form__actions">
-                        <button class="form__button form__button--submit" type="submit">Add Dish</button>
-                    </div>
-                </fieldset>
-            </form>
 
             <template id="card-template">
                 <article class="card">
@@ -164,7 +137,10 @@
                 </article>
             </template>
 
-            <button type="button" class="menu-section__button">View Full Menu</button>
+            <a href="pages/menu.html" class="menu-section__link" target="_self" style="text-decoration: none;" title="View Full Menu">
+                <button type="button" class="menu-section__button">View Full Menu</button>
+            </a>
+            
         </section>
 
         <section class="cta">

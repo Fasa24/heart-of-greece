@@ -82,3 +82,40 @@ export function validateReservation(formData) {
 
     return errors;
 }
+
+export function validateDish(formData) {
+    const errors = {};
+
+    const name = String(formData.get("name") ?? "").trim();
+    const price = Number(formData.get("price"));
+    const description = String(formData.get("description") ?? "").trim();
+    const image = String(formData.get("image") ?? "").trim();
+
+    if (name === "") {
+        errors.name = "Dish name is required.";
+    } else if (name.length < 3) {
+        errors.name = "Dish name must have at least 3 characters.";
+    } else if (name.length > 100) {
+        errors.name = "Dish name must not exceed 100 characters.";
+    }
+
+    if (formData.get("price") === "" || Number.isNaN(price)) {
+        errors.price = "Price is required.";
+    } else if (price <= 0) {
+        errors.price = "Price must be greater than 0.";
+    } else if (price >= 100000) {
+        errors.price = "Price is too high.";
+    }
+
+    if (description === "") {
+        errors.description = "Description is required.";
+    } else if (description.length < 5) {
+        errors.description = "Description must have at least 5 characters.";
+    }
+
+    if (image.length > 255) {
+        errors.image = "Image path must not exceed 255 characters.";
+    }
+
+    return errors;
+}

@@ -1,5 +1,5 @@
 import { validateReservation, todayString } from "./validators.js";
-import { showErrors, clearErrors, alertError } from "./ui.js";
+import { showErrors, clearErrors, alertError, alertSuccess } from "./ui.js";
 import { createReservation } from "./api.js";
 
 const reservationForm = document.getElementById("reservation-form");
@@ -35,6 +35,10 @@ reservationForm.addEventListener("submit", async (event) => {
         reservationForm.reset();
         successMessage.textContent =
             `Reservation #${reservation.id} saved for ${reservation.date} at ${reservation.time}. We will confirm it soon.`;
+        alertSuccess(
+            "Reservation received",
+            `Table for ${reservation.guests} on ${reservation.date} at ${reservation.time}. We will confirm it soon.`
+        );
     } catch (err) {
         if (err.field) {
             showErrors({ [err.field]: err.message });
