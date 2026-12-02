@@ -6,11 +6,11 @@ USE heart_of_greece;
 -- TABLES
 
 CREATE TABLE products (
-    id_product  INT(11)       NOT NULL AUTO_INCREMENT,
-    name        VARCHAR(100)  NOT NULL,
-    price       DECIMAL(8,2)  NOT NULL,
-    description TEXT          NOT NULL,
-    image       VARCHAR(255)  NOT NULL DEFAULT '',
+    id_product            INT(11)       NOT NULL AUTO_INCREMENT,
+    name                  VARCHAR(100)  NOT NULL,
+    price                 DECIMAL(8,2)  NOT NULL,
+    description           TEXT          NOT NULL,
+    image                 VARCHAR(255)  NOT NULL DEFAULT '',
     PRIMARY KEY (id_product)
 ) ENGINE=InnoDB;
 
@@ -28,6 +28,18 @@ CREATE TABLE users (
                                        NOT NULL DEFAULT 'customer',
     PRIMARY KEY (id_user),
     UNIQUE KEY uq_users_email (email)
+) ENGINE=InnoDB;
+
+CREATE TABLE reservations (
+    id_reservation       INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    id_user              INT NOT NULL,
+    reservation_date     DATE NOT NULL,
+    reservation_time     TIME NOT NULL,
+    guests               INT NOT NULL,
+    state                ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
+    notes                VARCHAR(255) NULL,
+
+    FOREIGN KEY (id_user) REFERENCES users (id_user)
 ) ENGINE=InnoDB;
 
 -- INITIAL DATA

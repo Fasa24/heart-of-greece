@@ -1,12 +1,15 @@
 import { validateForm } from "./validators.js";
-import { showErrors, clearErrors } from "./ui.js";
+import { showErrors, clearErrors, alertError } from "./ui.js";
+import { createUser } from "./api.js";
 
 const registerForm = document.getElementById("register-form");
+const successMessage = document.getElementById("register-success");
 
-registerForm.addEventListener("submit", (event) => {
+registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     clearErrors();
+    successMessage.textContent = "";
 
     const formData = new FormData(registerForm);
     const errors = validateForm(formData);
@@ -16,19 +19,29 @@ registerForm.addEventListener("submit", (event) => {
         return;
     }
 
-    console.log("Registration successful!");
+    const payload = {
+        name: String(formData.get("fullName") ?? "").trim(),
+        email: String(formData.get("email") ?? "").trim(),
+        password: String(formData.get("password") ?? ""),
+        phone: String(formData.get("phone") ?? "").trim(),
+        dietary_preference: String(formData.get("diet") ?? "None"),
+        favorite_dish: String(formData.get("favoriteDish") ?? "").trim(),
+    };
 
-    for (const [key, value] of formData.entries()) {
-        if (key === "password") continue;
-        console.log(`${key}: ${value}`);
+    try {
+        await createUser(payload);
+        registerForm.reset();
+        successMessage.textContent = "Your account was created successfully!";
+    } catch (err) {
+        if (err.field) {
+            showErrors({ [err.field]: err.message });
+        } else {
+            alertError(err.message);
+        }
     }
-
-    document.getElementById("register-success").textContent =
-        "Your registration information is valid!";
 });
 
 registerForm.addEventListener("reset", () => {
     clearErrors();
-
-    document.getElementById("register-success").textContent = "";
+    successMessage.textContent = "";
 });

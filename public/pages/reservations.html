@@ -1,15 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Reservations - Heart of Greece</title>
-    <link rel="icon" href="../assets/icons/heart-of-greece-square-icon.png">
+    <link rel="icon" href="../../assets/icons/heart-of-greece-square-icon.png">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
-    <h1>Reservations</h1>
+    <script>
+        try {
+            if (JSON.parse(localStorage.getItem("theme")) === "dark")
+                document.body.classList.add("dark-mode");
+        } catch {}
+    </script>
+
+    <header class="header">
+        <a class="header__brand" href="../index.html" target="_self" rel="noopener" aria-label="Heart of Greece Home">
+            <img class="header__logo" src="../../assets/icons/heart-of-greece-icon.png" width="80" height="auto" alt="HoG Icon">
+            <div class="header__titles">
+                <h1 class="header__title">Heart of Greece</h1>
+                <h2 class="header__subtitle">Καρδιά της Ελλάδας</h2>
+            </div>
+        </a>
+
+        <nav class="header__nav" aria-label="Main Navigation">
+            <a class="header__link" href="menu.html" target="_self" rel="noopener" title="Check our Menu">Menu</a>
+            <a class="header__link" href="reservations.html" target="_self" rel="noopener" title="Come to the Table">Reservations</a>
+            <a class="header__link" href="gallery.html" target="_self" rel="noopener" title="Meet Us">Gallery</a>
+            <a class="header__link" href="contact.html" target="_self" rel="noopener" title="Contact Us">Contact</a>
+            <a class="header__link" href="account.html" target="_self" rel="noopener" title="Account Info">Account</a>
+        </nav>
+
+        <button class="button-theme" id="button-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="register">
+        <h1 class="register__title">Reserve your Table</h1>
+        <p class="register__subtitle">Choose a date and time and we will keep a table ready for you.</p>
+
+        <form class="form" id="reservation-form" action="#" method="POST" novalidate>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Your Account</legend>
+
+                <div class="form__group">
+                    <label class="form__label" for="email">Email Address:</label>
+                    <input class="form__input" type="email" id="email" name="email" required placeholder="email@example.com" autofocus aria-describedby="email-help">
+                    <small class="form__help" id="email-help">Use the email you registered with.</small>
+                    <span class="form__error" id="email-error"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Reservation Details</legend>
+
+                <div class="form__group">
+                    <label class="form__label" for="date">Date:</label>
+                    <input class="form__input" type="date" id="date" name="date" required>
+                    <span class="form__error" id="date-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="time">Time:</label>
+                    <input class="form__input" type="time" id="time" name="time" required>
+                    <span class="form__error" id="time-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="guests">Number of Guests:</label>
+                    <input class="form__input" type="number" id="guests" name="guests" required min="1" max="20" value="2">
+                    <span class="form__error" id="guests-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="notes">Notes (Optional):</label>
+                    <textarea class="form__input" id="notes" name="notes" rows="3" maxlength="255" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+                    <span class="form__error" id="notes-error"></span>
+                </div>
+            </fieldset>
+
+            <div class="form__actions">
+                <button class="form__button form__button--submit" type="submit">Book Table</button>
+                <button class="form__button form__button--reset" type="reset">Clear Form</button>
+            </div>
+            <p id="reservation-success" class="form__success" aria-live="polite"></p>
+
+        </form>
+    </main>
+    <script type="module" src="../js/reservations.js" defer></script>
+    <script src="../js/theme.js" defer></script>
 </body>
 </html>
