@@ -1,6 +1,9 @@
 import { validateDish } from "./validators.js";
 import { showErrors, clearErrors, alertError, alertSuccess } from "./ui.js";
 import { createDish } from "./api.js";
+import { requireAdmin } from "./auth.js";
+
+if (!(await requireAdmin())) throw new Error("Administrator access required");
 
 const dishForm = document.getElementById("add-dish-form");
 const successMessage = document.getElementById("dish-success");

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Dish - Heart of Greece</title>
+    <link rel="icon" href="../../assets/icons/heart-of-greece-square-icon.png">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <script>
+        try {
+            if (JSON.parse(localStorage.getItem("theme")) === "dark")
+                document.body.classList.add("dark-mode");
+        } catch {}
+    </script>
+
+    <header class="header">
+        <a class="header__brand" href="../index.html" target="_self" rel="noopener" aria-label="Heart of Greece Home">
+            <img class="header__logo" src="../../assets/icons/heart-of-greece-icon.png" width="80" height="auto" alt="HoG Icon">
+            <div class="header__titles">
+                <h1 class="header__title">Heart of Greece</h1>
+                <h2 class="header__subtitle">Καρδιά της Ελλάδας</h2>
+            </div>
+        </a>
+
+        <nav class="header__nav" aria-label="Main Navigation">
+            <a class="header__link" href="menu.html" title="Check our Menu">Menu</a>
+            <a class="header__link" href="reservations.html" title="Come to the Table">Reservations</a>
+            <a class="header__link" href="gallery.html" title="Meet Us">Gallery</a>
+            <a class="header__link" href="account.html" title="Account Info">Account</a>
+            <a class="header__link" href="register.html" title="Create your Account">Register</a>
+        </nav>
+
+        <button class="button-theme" id="button-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="register">
+        <h1 class="register__title">Edit a Dish</h1>
+        <p class="register__subtitle">Choose a dish from the menu and update its details.</p>
+
+        <form class="form" id="edit-dish-form" action="#" method="POST" novalidate>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Select Dish</legend>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-select">Dish:</label>
+                    <select class="form__select" id="dish-select" name="id" required>
+                        <option value="">Loading dishes...</option>
+                    </select>
+                    <span class="form__error" id="dish-error"></span>
+                </div>
+            </fieldset>
+
+            <fieldset class="form__fieldset" id="dish-fields" disabled>
+                <legend class="form__legend">Dish Information</legend>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-name">Dish Name:</label>
+                    <input class="form__input" type="text" id="dish-name" name="name" required minlength="3" maxlength="100">
+                    <span class="form__error" id="name-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-price">Price (€):</label>
+                    <input class="form__input" type="number" id="dish-price" name="price" required step="0.01" min="0.01">
+                    <span class="form__error" id="price-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-description">Description:</label>
+                    <textarea class="form__input" id="dish-description" name="description" required minlength="5" rows="3"></textarea>
+                    <span class="form__error" id="description-error"></span>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="dish-image">Image Path:</label>
+                    <input class="form__input" type="text" id="dish-image" name="image" maxlength="255">
+                    <span class="form__error" id="image-error"></span>
+                </div>
+            </fieldset>
+
+            <div class="form__actions">
+                <button class="form__button form__button--submit" type="submit">Save Changes</button>
+            </div>
+            <p id="edit-success" class="form__success" aria-live="polite"></p>
+
+        </form>
+    </main>
+    <script type="module" src="../js/editDish.js" defer></script>
+    <script src="../js/theme.js" defer></script>
+    <script type="module" src="../js/nav.js"></script>
+</body>
+</html>

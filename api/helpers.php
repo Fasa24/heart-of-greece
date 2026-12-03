@@ -13,6 +13,30 @@ function responder($data, $status = 200) {
     exit;
 }
 
+function iniciarSesion(): void {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_set_cookie_params([
+            'lifetime' => 0,
+            'path' => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        session_start();
+    }
+}
+
+function requerirAdmin(): void {
+    iniciarSesion();
+
+    if (empty($_SESSION['id_user'])) {
+        responder(['error' => 'You must log in to do this.'], 401);
+    }
+
+    if (($_SESSION['rol'] ?? '') !== 'admin') {
+        responder(['error' => 'Only administrators can do this.'], 403);
+    }
+}
+
 function leerJson(): array {
     $contenido = file_get_contents('php://input');
 

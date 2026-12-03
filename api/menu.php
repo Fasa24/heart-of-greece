@@ -54,6 +54,9 @@ try {
     }
 
     if ($method === 'POST') {
+        requerirAdmin();
+
+        $input = leerJson();
 
         $input = leerJson();
         $dish = validarPlatillo($input);
@@ -74,6 +77,9 @@ try {
     }
 
     if ($method === 'PUT') {
+        requerirAdmin();
+
+        $id = (int) ($_GET['id'] ?? 0);
 
         $id = (int) ($_GET['id'] ?? 0);
 
@@ -109,6 +115,9 @@ try {
     }
 
     if ($method === 'DELETE') {
+         requerirAdmin();
+
+        $id = (int) ($_GET['id'] ?? 0);
 
         $id = (int) ($_GET['id'] ?? 0);
 
