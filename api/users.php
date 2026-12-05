@@ -45,7 +45,7 @@ function validarUsuario(array $input): array {
     return [
         'name' => $name,
         'email' => $email,
-        'password' => sha1($password),
+        'password' => hash('sha256', $password),
         'phone' => $phone,
         'dietary_preference' => $diet,
         'favorite_dish' => $favorite === '' ? null : $favorite,
@@ -63,9 +63,9 @@ try {
         'INSERT INTO users
             (name, email, password, phone, dietary_preference, favorite_dish, rol)
          VALUES
-            (:name, :email, :password, :phone, :dietary_preference, :favorite_dish, :rol)'
+            (:name, :email, :password, AES_ENCRYPT(:phone, :clave), :dietary_preference, :favorite_dish, :rol)'
     );
-    $stmt->execute($user);
+    $stmt->execute($user + ['clave' => config()['AES_KEY']]);
 
     responder([
         'id' => (int) $pdo->lastInsertId(),

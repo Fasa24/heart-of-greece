@@ -3,9 +3,12 @@ import { getSession, logout } from "./api.js";
 const BASE = "/heart-of-greece/public";
  
 const adminLinks = [
+    { href: `${BASE}/pages/menuAdmin.html`, text: "MenuAdmin", title: "Menu Admin" }
+    /*
     { href: `${BASE}/pages/addNewDish.html`, text: "Add Dish", title: "Add New Dish" },
     { href: `${BASE}/pages/editDish.html`, text: "Edit Dish", title: "Edit a Dish" },
     { href: `${BASE}/pages/deleteDish.html`, text: "Delete Dish", title: "Delete a Dish" },
+     */
 ];
  
 const isAdmin = (session) =>
@@ -44,6 +47,7 @@ async function buildNav() {
             window.location.href = `${BASE}/index.html`;
         });
         nav.append(logoutLink);
+        
     } else {
         nav.append(createLink(`${BASE}/pages/login.html`, "Log in", "Log in to your account"));
     }

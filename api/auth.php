@@ -41,7 +41,7 @@ if ($method === 'POST') {
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
 
-        if (!$user || !hash_equals($user['password'], sha1($password))) {
+        if (!$user || !hash_equals($user['password'], hash('sha256', $password))) {
             responder(['error' => 'Invalid email or password.'], 401);
         }
 

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Admin - Heart of Greece</title>
+    <link rel="icon" href="../../assets/icons/heart-of-greece-square-icon.png">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <script>
+        try {
+            if (JSON.parse(localStorage.getItem("theme")) === "dark")
+                document.body.classList.add("dark-mode");
+        } catch {}
+    </script>
+
+    <header class="header">
+        <a class="header__brand" href="../index.html" target="_self" rel="noopener" aria-label="Heart of Greece Home">
+            <img class="header__logo" src="../../assets/icons/heart-of-greece-icon.png" width="80" height="auto" alt="HoG Icon">
+            <div class="header__titles">
+                <h1 class="header__title">Heart of Greece</h1>
+                <h2 class="header__subtitle">Καρδιά της Ελλάδας</h2>
+            </div>
+        </a>
+
+        <nav class="header__nav" aria-label="Main Navigation">
+            <a class="header__link" href="menu.html" title="Check our Menu">Menu</a>
+            <a class="header__link" href="reservations.html" title="Come to the Table">Reservations</a>
+            <a class="header__link" href="gallery.html" title="Meet Us">Gallery</a>
+            <a class="header__link" href="account.html" title="Account Info">Account</a>
+            <a class="header__link" href="register.html" title="Create your Account">Register</a>
+        </nav>
+
+        <button class="button-theme" id="button-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main class="register">
+        <h1 class="register__title">Admin Operations</h1>
+        <p class="register__subtitle">Choose an operation</p>
+        <a href="addNewDish.html" target="_self"><button class="form__button form__button--submit" type="submit">Add dish</button></a><br><br>
+        <a href="editDish.html" target="_self"><button class="form__button form__button--submit" type="submit">Edit dish</button></a><br><br>
+        <a href="deleteDish.html" target="_self"><button class="form__button form__button--submit" type="submit">Delete dish</button></a><br><br>
+        <a href="showPayments.html" target="_self"><button class="form__button form__button--submit" type="submit">Show payments</button></a><br><br>
+        <a href="showReservations.html" target="_self"><button class="form__button form__button--submit" type="submit">Show reservations</button></a><br><br>
+        <a href="showSuppliers.html" target="_self"><button class="form__button form__button--submit" type="submit">Show suppliers</button></a><br><br>
+        <a href="showUsers.html" target="_self"><button class="form__button form__button--submit" type="submit">Show users</button></a><br><br>
+        <a href="addPayment.html" target="_self"><button class="form__button form__button--submit" type="submit">Add payment</button></a><br><br>
+        <a href="addSupplier.html" target="_self"><button class="form__button form__button--submit" type="submit">Add supplier</button></a>
+    </main>
+    <script type="module" src="../js/reservations.js" defer></script>
+    <script src="../js/theme.js" defer></script>
+    <script type="module" src="../js/nav.js"></script>
+</body>
+</html>

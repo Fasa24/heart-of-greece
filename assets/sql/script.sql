@@ -1,48 +1,62 @@
 DROP DATABASE IF EXISTS heart_of_greece;
 CREATE DATABASE heart_of_greece;
-
 USE heart_of_greece;
 
--- TABLES
+-- TABLAS =======================================================================================================
 
 CREATE TABLE products (
-    id_product            INT(11)       NOT NULL AUTO_INCREMENT,
-    name                  VARCHAR(100)  NOT NULL,
-    price                 DECIMAL(8,2)  NOT NULL,
-    description           TEXT          NOT NULL,
-    image                 VARCHAR(255)  NOT NULL DEFAULT '',
-    PRIMARY KEY (id_product)
+    id_product INT(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    price DECIMAL(8,2)  NOT NULL,
+    description TEXT NOT NULL,
+    image VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB;
 
 
 CREATE TABLE users (
-    id_user              INT(11)       NOT NULL AUTO_INCREMENT,
-    name                 VARCHAR(100)  NOT NULL,
-    email                VARCHAR(150)  NOT NULL,
-    password             CHAR(40)      NOT NULL,
-    phone                CHAR(10)      NOT NULL,
-    dietary_preference   ENUM('Vegetarian', 'Vegan', 'Gluten-Free', 'Nut Allergy', 'None')
-                                       NOT NULL DEFAULT 'None',
-    favorite_dish        VARCHAR(100)  NULL DEFAULT NULL,
-    rol                  ENUM('customer', 'admin')
-                                       NOT NULL DEFAULT 'customer',
-    PRIMARY KEY (id_user),
-    UNIQUE KEY uq_users_email (email)
+    id_user INT(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150)  NOT NULL UNIQUE,
+    password CHAR(64) NOT NULL,
+    phone VARBINARY(255) NOT NULL, 
+    dietary_preference ENUM('Vegetarian', 'Vegan', 'Gluten-Free', 'Nut Allergy', 'None') NOT NULL DEFAULT 'None',
+    favorite_dish VARCHAR(100)  NULL DEFAULT NULL,
+    rol ENUM('customer', 'admin') NOT NULL DEFAULT 'customer'
 ) ENGINE=InnoDB;
 
 CREATE TABLE reservations (
-    id_reservation       INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    id_user              INT NOT NULL,
-    reservation_date     DATE NOT NULL,
-    reservation_time     TIME NOT NULL,
-    guests               INT NOT NULL,
-    state                ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
-    notes                VARCHAR(255) NULL,
-
+    id_reservation INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    id_user INT NOT NULL,
+    reservation_date DATE NOT NULL,
+    reservation_time TIME NOT NULL,
+    guests INT NOT NULL,
+    state ENUM('pending','confirmed','cancelled','completed') NOT NULL DEFAULT 'pending',
+    notes VARCHAR(255) NULL,
     FOREIGN KEY (id_user) REFERENCES users (id_user)
 ) ENGINE=InnoDB;
 
--- INITIAL DATA
+CREATE TABLE suppliers (
+    id_supplier INT NOT NULl PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    contact_name VARCHAR(100) NULL,
+    phone CHAR(10) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    category VARCHAR(50)  NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE payments (
+    id_payment INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    id_reservation INT NOT NULL UNIQUE,
+    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    method ENUM('cash','card') NOT NULL,
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_reservation) REFERENCES reservations (id_reservation)
+) ENGINE=InnoDB;
+
+-- SET SESSION block_encryption_mode = 'aes-256-ecb';
+SET @clave = 'demo';
+
+-- DATOS INICIALES =======================================================================================================
 
 INSERT INTO products (name, price, description, image) VALUES
     ('Classic Moussaka',  15.00, 'Layers of roasted eggplant, potatoes, seasoned ground beef, and creamy béchamel sauce.',                      '/heart-of-greece/assets/img/moussaka.png'),
@@ -64,15 +78,117 @@ INSERT INTO products (name, price, description, image) VALUES
 
 
 INSERT INTO users (name, email, password, phone, dietary_preference, favorite_dish, rol) VALUES
-    ('Socrates Papadakis',    'socrates@example.com', SHA('socrates123'), '2112345678', 'None',        'Moussaka',    'customer'),
-    ('Eleni Karagianni',      'eleni@example.com',    SHA('eleni123'),    '2105551234', 'Vegetarian',  'Spanakopita', 'customer'),
-    ('Nikos Alexiou',         'nikos@example.com',    SHA('nikos123'),    '6945678901', 'Vegan',       'Gemista',     'customer'),
-    ('Maria Dimitriou',       'maria@example.com',    SHA('maria123'),    '2310987654', 'Gluten-Free', 'Greek Salad', 'customer'),
-    ('Giorgos Stavrou',       'giorgos@example.com',  SHA('giorgos123'),  '6971234567', 'Nut Allergy', 'Souvlaki',    'customer'),
-    ('Sofia Papadopoulou',    'sofia@example.com',    SHA('sofia123'),    '2108889999', 'None',        NULL,          'customer'),
-    ('Mochojojo', 'mocho@gornet.com',    SHA('admin123'),    '2100000000', 'None',        NULL,          'admin');
+    ('Socrates Papadakis',    'socrates@example.com', SHA2('socrates123', 256), AES_ENCRYPT('2112345678',@clave), 'None',        'Moussaka',    'customer'),
+    ('Eleni Karagianni',      'eleni@example.com',    SHA2('eleni123', 256),    AES_ENCRYPT('2105551234',@clave), 'Vegetarian',  'Spanakopita', 'customer'),
+    ('Nikos Alexiou',         'nikos@example.com',    SHA2('nikos123', 256),    AES_ENCRYPT('6945678901',@clave), 'Vegan',       'Gemista',     'customer'),
+    ('Maria Dimitriou',       'maria@example.com',    SHA2('maria123', 256),    AES_ENCRYPT('2310987654',@clave), 'Gluten-Free', 'Greek Salad', 'customer'),
+    ('Giorgos Stavrou',       'giorgos@example.com',  SHA2('giorgos123', 256),  AES_ENCRYPT('6971234567',@clave), 'Nut Allergy', 'Souvlaki',    'customer'),
+    ('Sofia Papadopoulou',    'sofia@example.com',    SHA2('sofia123', 256),    AES_ENCRYPT('2108889999',@clave), 'None',        NULL,          'customer'),
+    ('Mochojojo', 'mocho@gornet.com',    SHA2('admin123', 256),    AES_ENCRYPT('2100000000',@clave), 'None',        NULL,          'admin');
 
--- TEST QUERIES
+INSERT INTO reservations (id_user, reservation_date, reservation_time, guests, state, notes) VALUES
+    (1, '2026-11-20', '14:00:00', 2, 'completed', NULL),
+    (2, '2026-11-28', '19:30:00', 4, 'completed', 'Window table'),
+    (3, '2026-12-12', '20:00:00', 2, 'pending',   NULL);
 
+INSERT INTO suppliers (name, contact_name, phone, email, category) VALUES
+    ('Aegean Meats',       'Kostas Marinos', '6121000001', 'ventas@aegeanmeats.com', 'Meat'),
+    ('Olive Grove Market', 'Ana Lopez',      '6121000002', 'pedidos@olivegrove.com', 'Vegetables'),
+    ('Delphi Dairy',       'Petros Ioannou', '6121000003', 'contacto@delphidairy.com', 'Dairy');
+
+INSERT INTO payments (id_reservation, amount, method) VALUES
+    (1, 30.00, 'card'),
+    (2, 38.00, 'cash');
+ 
+-- VISTA =======================================================================================================
+CREATE VIEW v_total_earnings AS
+SELECT COUNT(p.id_payment)                  AS total_payments,
+       COALESCE(SUM(r.guests), 0)           AS total_guests,
+       COALESCE(SUM(p.amount), 0)           AS total_earnings,
+       COALESCE(AVG(p.amount), 0)           AS average_payment
+FROM payments p
+JOIN reservations r ON r.id_reservation = p.id_reservation;
+
+-- TRIGGER =======================================================================================================
+DELIMITER $$
+CREATE TRIGGER t_validar_pago
+BEFORE INSERT ON payments
+FOR EACH ROW
+BEGIN
+    DECLARE state2 VARCHAR(20);
+ 
+    SELECT state INTO state2 FROM reservations WHERE id_reservation = NEW.id_reservation;
+ 
+    IF state2 = 'cancelled' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La reservacion esta cancelada';
+    END IF;
+END$$
+DELIMITER ;
+
+-- PROCEDIMIENTO ALMACENADO =======================================================================================================
+
+DELIMITER $$
+CREATE PROCEDURE sp_register_payment(
+    IN p_id_reservation INT,
+    IN amount2 DECIMAL(10,2),
+    IN method2 VARCHAR(10)
+)
+BEGIN
+    DECLARE state2 VARCHAR(20);
+ 
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+ 
+    SELECT state INTO state2
+    FROM reservations
+    WHERE id_reservation = p_id_reservation
+    FOR UPDATE;
+ 
+    IF state2 IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La reservacion no existe';
+    END IF;
+ 
+    INSERT INTO payments (id_reservation, amount, method)
+    VALUES (p_id_reservation, amount2, method2);
+ 
+    UPDATE reservations SET state = 'completed'
+    WHERE id_reservation = p_id_reservation;
+ 
+    COMMIT;
+END$$
+DELIMITER ;
+
+-- USUARIO =======================================================================================================
+CREATE USER IF NOT EXISTS 'app_user'@'localhost' IDENTIFIED BY 'app123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.products TO 'app_user'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.suppliers TO 'app_user'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON heart_of_greece.users TO 'app_user'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON heart_of_greece.reservations TO 'app_user'@'localhost';
+GRANT SELECT ON heart_of_greece.payments TO 'app_user'@'localhost';
+GRANT SELECT ON heart_of_greece.v_total_earnings TO 'app_user'@'localhost';
+GRANT EXECUTE ON PROCEDURE heart_of_greece.sp_register_payment TO 'app_user'@'localhost';
+
+CREATE USER IF NOT EXISTS 'customer'@'localhost' IDENTIFIED BY 'customer123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.products TO 'customer'@'localhost';
+FLUSH PRIVILEGES;
+
+-- CONSULTAS DE PRUEBA =======================================================================================================
+
+SELECT * FROM users;
 SELECT * FROM products;
-SELECT id_user, name, email, rol FROM users;
+SELECT * FROM reservations;
+SELECT * FROM suppliers;
+SELECT * FROM payments;
+SELECT * FROM v_total_earnings;
+ 
+CALL sp_register_payment(3, 26.00, 'card');
+SELECT * FROM reservations;
+SELECT * FROM v_total_earnings;
+ 
