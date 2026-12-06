@@ -176,7 +176,7 @@ GRANT SELECT ON heart_of_greece.v_total_earnings TO 'app_user'@'localhost';
 GRANT EXECUTE ON PROCEDURE heart_of_greece.sp_register_payment TO 'app_user'@'localhost';
 
 CREATE USER IF NOT EXISTS 'customer'@'localhost' IDENTIFIED BY 'customer123';
-GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.products TO 'customer'@'localhost';
+GRANT SELECT ON heart_of_greece.products TO 'customer'@'localhost';
 FLUSH PRIVILEGES;
 
 -- CONSULTAS DE PRUEBA =======================================================================================================
