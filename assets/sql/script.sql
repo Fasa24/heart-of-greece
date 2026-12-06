@@ -171,7 +171,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.products TO 'app_user'@'
 GRANT SELECT, INSERT, UPDATE, DELETE ON heart_of_greece.suppliers TO 'app_user'@'localhost';
 GRANT SELECT, INSERT, UPDATE ON heart_of_greece.users TO 'app_user'@'localhost';
 GRANT SELECT, INSERT, UPDATE ON heart_of_greece.reservations TO 'app_user'@'localhost';
-GRANT SELECT ON heart_of_greece.payments TO 'app_user'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON heart_of_greece.payments TO 'app_user'@'localhost';
 GRANT SELECT ON heart_of_greece.v_total_earnings TO 'app_user'@'localhost';
 GRANT EXECUTE ON PROCEDURE heart_of_greece.sp_register_payment TO 'app_user'@'localhost';
 
